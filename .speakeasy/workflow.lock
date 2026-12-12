@@ -1,9 +1,9 @@
-speakeasyVersion: 1.761.9
+speakeasyVersion: 1.814.3
 sources:
     Workflows API:
         sourceNamespace: workflows-api
-        sourceRevisionDigest: sha256:c0361fc8e1482a4c2b0ae46aaa4e45d24c3779d1ffb7d442b9046c04fd08238e
-        sourceBlobDigest: sha256:cdd970e2c07ad4263764ca4afecd0598c4e49bb7768466a7f793ad21cb6274d6
+        sourceRevisionDigest: sha256:8a17d6d972195ce59de40131ebcd291f2b1636b140bb45a66589d649b2ded31b
+        sourceBlobDigest: sha256:943984a8a3859dc6f378a1d6fda440f7136295dde06a89e9ab29801ac7751514
         tags:
             - latest
             - v1
@@ -11,10 +11,10 @@ targets:
     workflows:
         source: Workflows API
         sourceNamespace: workflows-api
-        sourceRevisionDigest: sha256:c0361fc8e1482a4c2b0ae46aaa4e45d24c3779d1ffb7d442b9046c04fd08238e
-        sourceBlobDigest: sha256:cdd970e2c07ad4263764ca4afecd0598c4e49bb7768466a7f793ad21cb6274d6
+        sourceRevisionDigest: sha256:8a17d6d972195ce59de40131ebcd291f2b1636b140bb45a66589d649b2ded31b
+        sourceBlobDigest: sha256:943984a8a3859dc6f378a1d6fda440f7136295dde06a89e9ab29801ac7751514
         codeSamplesNamespace: workflows-api-python-code-samples
-        codeSamplesRevisionDigest: sha256:3365674691c8475c13d0eb927a559128edb88b4b8f5bf4d61a6a4c957d43f59f
+        codeSamplesRevisionDigest: sha256:1347ca2c2fc0877df35c51d5c823946b25f54bfe55a9b763e14a5eeb9e996263
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest
