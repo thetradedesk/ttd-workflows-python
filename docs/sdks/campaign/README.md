@@ -24,7 +24,7 @@ from ttd_workflows.utils import parse_datetime
 
 
 with Workflows(
-    ttd_auth=os.getenv("WORKFLOWS_TTD_AUTH", ""),
+    ttd_auth=os.getenv("WORKFLOWS_TTD_AUTH"),
 ) as workflows:
 
     res = workflows.campaign.create(request=ttd_workflows.CampaignCreateWorkflowInputWithValidation(
@@ -73,7 +73,8 @@ with Workflows(
                 crossix_audience_quality_index=True,
                 iqvia_audience_quality_index_and_cost_per_target=False,
                 crossix_cost_per_target=True,
-                new_buyer_target_value=None,
+                pharma_optimization=True,
+                new_buyer_target_value=960101,
             ),
             tertiary_goal=ttd_workflows.CampaignWorkflowROIGoalInput(
                 maximize_reach=False,
@@ -92,7 +93,8 @@ with Workflows(
                 crossix_audience_quality_index=False,
                 iqvia_audience_quality_index_and_cost_per_target=None,
                 crossix_cost_per_target=False,
-                new_buyer_target_value=960101,
+                pharma_optimization=False,
+                new_buyer_target_value=412835,
             ),
             advertiser_id="<id>",
             name="<value>",
@@ -118,7 +120,8 @@ with Workflows(
                 crossix_audience_quality_index=True,
                 iqvia_audience_quality_index_and_cost_per_target=True,
                 crossix_cost_per_target=False,
-                new_buyer_target_value=412835,
+                pharma_optimization=True,
+                new_buyer_target_value=743337,
             ),
             start_date_in_utc=None,
             budget=ttd_workflows.CampaignCreateWorkflowBudgetInput(
@@ -129,10 +132,12 @@ with Workflows(
                 daily_target_in_impressions=784985,
             ),
             campaign_incremental_reach_setting=ttd_workflows.CampaignCreateWorkflowIncrementalReachCampaignSetting(
-                i_spot_reach_setting=ttd_workflows.IncrementalReachBrandInput(
+                i_spot_reach_setting=ttd_workflows.ISpotReachSettingInput(
                     id=787894,
                     name="<value>",
                     is_active=False,
+                    is_video_enabled=True,
+                    is_audio_enabled=False,
                 ),
                 realytics_reach_setting=ttd_workflows.RealyticsReachSettingInput(
                     id=859221,
@@ -152,6 +157,27 @@ with Workflows(
                     is_active=True,
                 ),
             ),
+            pharma_optimization_goal_settings=[
+                ttd_workflows.CampaignWorkflowPharmaOptimizationGoalSettingInput(
+                    goal_priority=ttd_workflows.GoalPriorityInput.PRIMARY,
+                    metric_weights=[],
+                ),
+            ],
+            campaign_retail_brand_settings=ttd_workflows.KokaiCampaignRetailBrandSettingsInput(
+                brand_ids=[
+                    299549,
+                    607060,
+                ],
+                opt_in_retail_seed_recommendation=ttd_workflows.BooleanNullableOptionalInput(
+                    value=None,
+                ),
+                other_brand_names=[
+                    "<value 1>",
+                    "<value 2>",
+                ],
+            ),
+            outcome_goal_type=ttd_workflows.OutcomeGoalTypeInput.CLICKS,
+            enable_spend_protection=True,
         ),
         advanced_input=ttd_workflows.CampaignCreateWorkflowAdvancedInput(
             purchase_order_number=None,
@@ -161,11 +187,19 @@ with Workflows(
                     end_date_exclusive_utc=parse_datetime("2023-05-12T16:41:56.386Z"),
                     budget_in_advertiser_currency=5904.11,
                     budget_in_impressions=None,
+                    budget_in_outcomes=560435,
                     daily_target_in_advertiser_currency=6112.24,
                     daily_target_in_impressions=333131,
                 ),
             ],
             include_defaults_from_advertiser=False,
+            associated_bid_lists=[
+                ttd_workflows.CampaignWorkflowAssociateBidListInput(
+                    bid_list_id="<id>",
+                    is_enabled=True,
+                    is_campaign_default=False,
+                ),
+            ],
             pass_through_fee_card=ttd_workflows.CampaignCreateWorkflowPassThroughFeeCardInput(
                 start_date_utc=parse_datetime("2023-03-18T04:39:08.387Z"),
                 pass_through_fees=[
@@ -201,7 +235,9 @@ with Workflows(
                     base_bid_cpm_in_advertiser_currency=1136.89,
                     max_bid_cpm_in_advertiser_currency=6950.27,
                     audience_targeting=ttd_workflows.AdGroupWorkflowAudienceTargetingInput(
-                        audience_id="<id>",
+                        audience_id=ttd_workflows.StringWorkflowsOptional(
+                            value="<value>",
+                        ),
                         audience_accelerator_exclusions_enabled=False,
                         audience_booster_enabled=True,
                         audience_excluder_enabled=False,
@@ -227,14 +263,161 @@ with Workflows(
                         vcpm_in_advertiser_currency=7123.95,
                         cpcv_in_advertiser_currency=6233.72,
                         miaozhen_otp_in_percent=8437.22,
+                        new_buyer_target_value=537889,
                     ),
-                    creative_ids=[
-                        "<value 1>",
-                    ],
                     associated_bid_lists=[
                         ttd_workflows.AdGroupWorkflowAssociateBidListInput(
                             bid_list_id="<id>",
                             is_enabled=True,
+                            is_default_for_dimension=False,
+                        ),
+                    ],
+                    creative_ids=[
+                        "<value 1>",
+                    ],
+                    custom_labels=[
+                        "<value 1>",
+                    ],
+                    owned_bid_lists=[
+                        ttd_workflows.AdGroupCreateWorkflowOwnedBidListInput(
+                            name=None,
+                            adjustment_type=ttd_workflows.BidListAdjustmentType.EXCLUSION,
+                            resolution_type=ttd_workflows.MultipleMatchResolutionType.SINGLE_MATCH_ONLY,
+                            dimensions=[
+                                ttd_workflows.BidListDimension.HAS_AD_LOAD_CATEGORY_ID,
+                            ],
+                            bid_lines=[
+                                ttd_workflows.BidLineCreateInput(
+                                    ad_format_id="<id>",
+                                    domain_fragment="<value>",
+                                    universal_category_taxonomy_id="<id>",
+                                    browser=ttd_workflows.Browser.FIREFOX,
+                                    browser_id=ttd_workflows.BrowserInput.EDGE,
+                                    carrier_id="<id>",
+                                    device_model_id=536943,
+                                    device_type=ttd_workflows.DeviceType.MOBILE,
+                                    geo_segment_id="<id>",
+                                    hour_of_week=736562,
+                                    language_id=None,
+                                    os_name="<value>",
+                                    private_contract_id="<id>",
+                                    recency_window_in_minutes=ttd_workflows.Int32Range(
+                                        min=535740,
+                                        max=274160,
+                                    ),
+                                    rendering_context=ttd_workflows.RenderingContext.IN_APP,
+                                    supply_vendor_id="<id>",
+                                    temperature_bucket_in_celsius=ttd_workflows.DecimalRange(
+                                        min=8572.83,
+                                        max=8294.92,
+                                    ),
+                                    ads_txt_seller_type=ttd_workflows.AdsTxtSellerType.UNAUTHORIZED,
+                                    video_muted_state=ttd_workflows.VideoMutedState.ALWAYS_AUTO_MUTED,
+                                    video_playback_type=ttd_workflows.VideoPlaybackType.ACCOMPANYING_CONTENT,
+                                    video_player_size=ttd_workflows.VideoPlayerSize.IN_BANNER,
+                                    video_quality=ttd_workflows.VideoQuality.UNKNOWN,
+                                    video_skippability=ttd_workflows.VideoSkippability.NOT_SKIPPABLE,
+                                    factual_proximity_target=ttd_workflows.FactualProximityTargetInput(
+                                        targeting_code_id=29601,
+                                        design_id=505888,
+                                    ),
+                                    impression_placement_value="<value>",
+                                    video_truth_score_range=ttd_workflows.DecimalRange(
+                                        min=5904.11,
+                                        max=None,
+                                    ),
+                                    video_viewability_score_range=ttd_workflows.DecimalRange(
+                                        min=6112.24,
+                                        max=3331.31,
+                                    ),
+                                    display_viewability_score_range=ttd_workflows.DecimalRange(
+                                        min=None,
+                                        max=1979.77,
+                                    ),
+                                    peer39_language_id="<id>",
+                                    double_verify_bot_avoidance_category=ttd_workflows.DoubleVerifyBotAvoidance.FRAUD_INVALID,
+                                    contextual_app_category_id="<id>",
+                                    publisher_id="<id>",
+                                    integral_viewability_category_id="<id>",
+                                    integral_viewability_category=ttd_workflows.IntegralViewabilityInput.IN_VIEW60,
+                                    integral_video_viewability_category_id="<id>",
+                                    integral_video_viewability_category=ttd_workflows.IntegralVideoViewabilityInput.IN_VIEW40,
+                                    double_verify_viewability_category=ttd_workflows.DoubleVerifyDisplayViewability.TOP50,
+                                    double_verify_video_viewability_category=ttd_workflows.DoubleVerifyVideoViewability.VIEWABILITY55,
+                                    peer39_viewability_category_id="<id>",
+                                    peer39_viewability_category=ttd_workflows.Peer39ViewabilityInput.TOP80,
+                                    video_completion_rate_score_range=ttd_workflows.DecimalRange(
+                                        min=7642.68,
+                                        max=2157.08,
+                                    ),
+                                    internet_connection_input=ttd_workflows.InternetConnectionTypeInput.CELLULAR_NETWORK_UNKNOWN,
+                                    internet_connection_type_id=ttd_workflows.InternetConnectionTypeInput.CELLULAR_NETWORK_UNKNOWN,
+                                    internet_connection=ttd_workflows.InternetConnectionType.CELLULAR_NETWORK_UNKNOWN,
+                                    rtb_asia_page_quality_category=ttd_workflows.RTBAsiaViewability.BLOCK_HIGH_RISK,
+                                    rtb_asia_video_page_quality_category=ttd_workflows.RTBAsiaViewability.BLOCK_HIGH_RISK,
+                                    supply_path_optimization_list_id=None,
+                                    market_type=ttd_workflows.MarketTypeBidList.UNKNOWN,
+                                    weather_condition=ttd_workflows.WeatherCondition.SQUALL,
+                                    frequency_adjustment=ttd_workflows.FrequencyAdjustmentInput(
+                                        counter_id="<id>",
+                                        times_shown=ttd_workflows.Int32Range(
+                                            min=120180,
+                                            max=886945,
+                                        ),
+                                    ),
+                                    seller_domain="<value>",
+                                    digital_out_of_home_venue_type_id=None,
+                                    native_placement_type=ttd_workflows.NativePlacementType.INSIDE_CONTENT,
+                                    native_context_type=ttd_workflows.NativeContextType.CONTENT_UNCLASSIFIED,
+                                    idiosyncratic_segment=ttd_workflows.IdiosyncraticSegment.LIGHT_TV_VIEWERS2,
+                                    tencent_page_quality_category=ttd_workflows.TencentPageQualityInput.BLOCK_HIGH_RISK,
+                                    domain_class_id=681933,
+                                    geofence_third_party_data_and_brand=ttd_workflows.GeofenceThirdPartyDataAndBrandInput(
+                                        data_id=828812,
+                                        brand_id="<id>",
+                                    ),
+                                    genre_id="<id>",
+                                    livestream=ttd_workflows.Livestream.LIVE,
+                                    production_quality=ttd_workflows.ProductionQuality.PROSUMER,
+                                    production_quality_id=ttd_workflows.ProductionQualityInput.USER_GENERATED_CONTENT,
+                                    content_rating_id="<id>",
+                                    content_duration=ttd_workflows.ContentDuration.UNKNOWN,
+                                    quality_score_range=ttd_workflows.DecimalRange(
+                                        min=623.63,
+                                        max=1136.89,
+                                    ),
+                                    atmospheric_condition=ttd_workflows.AtmosphericCondition.VERY_HIGH_FORECAST,
+                                    marketplace_id="<id>",
+                                    audience_reach_percentage_tier=ttd_workflows.AudienceReachPercentageTier.TIER3,
+                                    content_transparency=ttd_workflows.ContentTransparency.TRANSPARENT,
+                                    full_referrer_url=ttd_workflows.FullReferrerURL.DOMAIN_ONLY,
+                                    likely_refresh_rate=ttd_workflows.LikelyRefreshRate.UNKNOWN,
+                                    rewarded=ttd_workflows.Rewarded.UNKNOWN,
+                                    feed_id=546130,
+                                    live_event_id="<id>",
+                                    live_event_type_id="<id>",
+                                    extended_zip_code_group_segment_third_party_data_id=547390,
+                                    content_language_id="<id>",
+                                    ad_to_content_ratio_range=ttd_workflows.DecimalRange(
+                                        min=1967.8,
+                                        max=7952.75,
+                                    ),
+                                    ads_in_view_range=ttd_workflows.DecimalRange(
+                                        min=8970.99,
+                                        max=None,
+                                    ),
+                                    bid_adjustment=902.45,
+                                    volume_control_priority=ttd_workflows.VolumeControlPriority.ONE,
+                                    max_bid=None,
+                                ),
+                            ],
+                            source=ttd_workflows.BidListSource.SYSTEM_AUTO_FOR_COMMITMENT_TARGETING,
+                            associate_behavior=ttd_workflows.BidListAssociateBehavior.ASSOCIATE_AND_ENABLE,
+                            dimension_config=ttd_workflows.BidListDimensionOptionsInput(
+                                geo=ttd_workflows.GeoBidListOptionsInput(
+                                    location_context_type=ttd_workflows.LocationContextTypeInput.REALTIME,
+                                ),
+                            ),
                             is_default_for_dimension=False,
                         ),
                     ],
@@ -355,7 +538,7 @@ from ttd_workflows.utils import parse_datetime
 
 
 with Workflows(
-    ttd_auth=os.getenv("WORKFLOWS_TTD_AUTH", ""),
+    ttd_auth=os.getenv("WORKFLOWS_TTD_AUTH"),
 ) as workflows:
 
     res = workflows.campaign.create_campaigns_job(request={
@@ -406,7 +589,8 @@ with Workflows(
                         crossix_audience_quality_index=False,
                         iqvia_audience_quality_index_and_cost_per_target=False,
                         crossix_cost_per_target=None,
-                        new_buyer_target_value=38368,
+                        pharma_optimization=False,
+                        new_buyer_target_value=None,
                     ),
                     tertiary_goal=ttd_workflows.CampaignWorkflowROIGoalInput(
                         maximize_reach=False,
@@ -425,7 +609,8 @@ with Workflows(
                         crossix_audience_quality_index=False,
                         iqvia_audience_quality_index_and_cost_per_target=False,
                         crossix_cost_per_target=True,
-                        new_buyer_target_value=373225,
+                        pharma_optimization=True,
+                        new_buyer_target_value=966290,
                     ),
                     advertiser_id="<id>",
                     name="<value>",
@@ -452,7 +637,8 @@ with Workflows(
                         crossix_audience_quality_index=None,
                         iqvia_audience_quality_index_and_cost_per_target=False,
                         crossix_cost_per_target=True,
-                        new_buyer_target_value=355878,
+                        pharma_optimization=True,
+                        new_buyer_target_value=240701,
                     ),
                     start_date_in_utc=parse_datetime("2025-09-26T21:06:42.946Z"),
                     budget=ttd_workflows.CampaignCreateWorkflowBudgetInput(
@@ -463,10 +649,12 @@ with Workflows(
                         daily_target_in_impressions=726807,
                     ),
                     campaign_incremental_reach_setting=ttd_workflows.CampaignCreateWorkflowIncrementalReachCampaignSetting(
-                        i_spot_reach_setting=ttd_workflows.IncrementalReachBrandInput(
+                        i_spot_reach_setting=ttd_workflows.ISpotReachSettingInput(
                             id=178346,
                             name="<value>",
                             is_active=True,
+                            is_video_enabled=True,
+                            is_audio_enabled=True,
                         ),
                         realytics_reach_setting=ttd_workflows.RealyticsReachSettingInput(
                             id=268786,
@@ -491,6 +679,33 @@ with Workflows(
                             is_active=True,
                         ),
                     ),
+                    pharma_optimization_goal_settings=[
+                        ttd_workflows.CampaignWorkflowPharmaOptimizationGoalSettingInput(
+                            goal_priority=ttd_workflows.GoalPriorityInput.TERTIARY,
+                            metric_weights=[
+                                ttd_workflows.CampaignWorkflowPharmaOptimizationGoalMetricWeightInput(
+                                    metric_type=ttd_workflows.PharmaOptimizationGoalMetricTypeInput.CROSSIX_COST_PER_TARGET,
+                                    weight=2524.41,
+                                ),
+                            ],
+                        ),
+                    ],
+                    campaign_retail_brand_settings=ttd_workflows.KokaiCampaignRetailBrandSettingsInput(
+                        brand_ids=[
+                            578175,
+                            323038,
+                            169634,
+                        ],
+                        opt_in_retail_seed_recommendation=ttd_workflows.BooleanNullableOptionalInput(
+                            value=False,
+                        ),
+                        other_brand_names=[
+                            "<value 1>",
+                            "<value 2>",
+                        ],
+                    ),
+                    outcome_goal_type=ttd_workflows.OutcomeGoalTypeInput.VIDEO_COMPLETED_VIEWS,
+                    enable_spend_protection=False,
                 ),
                 advanced_input=ttd_workflows.CampaignCreateWorkflowAdvancedInput(
                     purchase_order_number="<value>",
@@ -500,11 +715,19 @@ with Workflows(
                             end_date_exclusive_utc=parse_datetime("2024-01-18T07:43:56.299Z"),
                             budget_in_advertiser_currency=8219.9,
                             budget_in_impressions=76925,
+                            budget_in_outcomes=399808,
                             daily_target_in_advertiser_currency=9309.03,
                             daily_target_in_impressions=152838,
                         ),
                     ],
                     include_defaults_from_advertiser=False,
+                    associated_bid_lists=[
+                        ttd_workflows.CampaignWorkflowAssociateBidListInput(
+                            bid_list_id="<id>",
+                            is_enabled=None,
+                            is_campaign_default=False,
+                        ),
+                    ],
                     pass_through_fee_card=ttd_workflows.CampaignCreateWorkflowPassThroughFeeCardInput(
                         start_date_utc=parse_datetime("2024-07-24T11:58:59.190Z"),
                         pass_through_fees=[
@@ -540,7 +763,9 @@ with Workflows(
                             base_bid_cpm_in_advertiser_currency=694.78,
                             max_bid_cpm_in_advertiser_currency=6084.4,
                             audience_targeting=ttd_workflows.AdGroupWorkflowAudienceTargetingInput(
-                                audience_id="<id>",
+                                audience_id=ttd_workflows.StringWorkflowsOptional(
+                                    value="<value>",
+                                ),
                                 audience_accelerator_exclusions_enabled=True,
                                 audience_booster_enabled=False,
                                 audience_excluder_enabled=True,
@@ -566,11 +791,8 @@ with Workflows(
                                 vcpm_in_advertiser_currency=8383.69,
                                 cpcv_in_advertiser_currency=4755.8,
                                 miaozhen_otp_in_percent=4575.86,
+                                new_buyer_target_value=453757,
                             ),
-                            creative_ids=[
-                                "<value 1>",
-                                "<value 2>",
-                            ],
                             associated_bid_lists=[
                                 ttd_workflows.AdGroupWorkflowAssociateBidListInput(
                                     bid_list_id="<id>",
@@ -578,6 +800,16 @@ with Workflows(
                                     is_default_for_dimension=False,
                                 ),
                             ],
+                            creative_ids=[
+                                "<value 1>",
+                                "<value 2>",
+                            ],
+                            custom_labels=[
+                                "<value 1>",
+                                "<value 2>",
+                                "<value 3>",
+                            ],
+                            owned_bid_lists=None,
                             name="<value>",
                             channel=ttd_workflows.AdGroupChannel.DISPLAY,
                             funnel_location=ttd_workflows.AdGroupFunnelLocation.AWARENESS,
@@ -704,7 +936,7 @@ from ttd_workflows.utils import parse_datetime
 
 
 with Workflows(
-    ttd_auth=os.getenv("WORKFLOWS_TTD_AUTH", ""),
+    ttd_auth=os.getenv("WORKFLOWS_TTD_AUTH"),
 ) as workflows:
 
     res = workflows.campaign.update_campaigns_job(request={
@@ -749,14 +981,15 @@ with Workflows(
                         return_on_ad_spend_percent=5459.4,
                         vcr_in_percent=7724.91,
                         viewability_in_percent=None,
-                        vcpm_in_advertiser_currency=9927,
+                        vcpm_in_advertiser_currency=9927.0,
                         cpcv_in_advertiser_currency=1852.41,
                         miaozhen_otp_in_percent=2827.93,
                         iqvia_audience_quality_index=False,
                         crossix_audience_quality_index=None,
                         iqvia_audience_quality_index_and_cost_per_target=False,
                         crossix_cost_per_target=True,
-                        new_buyer_target_value=178803,
+                        pharma_optimization=False,
+                        new_buyer_target_value=201033,
                     ),
                     tertiary_goal=ttd_workflows.CampaignWorkflowROIGoalInput(
                         maximize_reach=False,
@@ -775,7 +1008,8 @@ with Workflows(
                         crossix_audience_quality_index=False,
                         iqvia_audience_quality_index_and_cost_per_target=False,
                         crossix_cost_per_target=True,
-                        new_buyer_target_value=784776,
+                        pharma_optimization=False,
+                        new_buyer_target_value=83180,
                     ),
                     name="<value>",
                     primary_channel=ttd_workflows.CampaignChannelType.NONE,
@@ -796,12 +1030,19 @@ with Workflows(
                         crossix_audience_quality_index=False,
                         iqvia_audience_quality_index_and_cost_per_target=True,
                         crossix_cost_per_target=True,
-                        new_buyer_target_value=785673,
+                        pharma_optimization=None,
+                        new_buyer_target_value=554651,
                     ),
                     start_date_in_utc=parse_datetime("2023-01-13T23:06:05.083Z"),
                     budget=ttd_workflows.CampaignUpdateWorkflowBudgetInput(
                         pacing_mode=ttd_workflows.CampaignPacingMode.PACE_AS_SOON_AS_POSSIBLE,
                     ),
+                    pharma_optimization_goal_setting_updates=[
+                        ttd_workflows.CampaignWorkflowPharmaOptimizationGoalSettingInput(
+                            goal_priority=ttd_workflows.GoalPriorityInput.TERTIARY,
+                            metric_weights=[],
+                        ),
+                    ],
                 ),
                 advanced_input=ttd_workflows.CampaignUpdateWorkflowAdvancedInput(
                     purchase_order_number="<value>",
@@ -857,7 +1098,7 @@ from ttd_workflows import Workflows
 
 
 with Workflows(
-    ttd_auth=os.getenv("WORKFLOWS_TTD_AUTH", ""),
+    ttd_auth=os.getenv("WORKFLOWS_TTD_AUTH"),
 ) as workflows:
 
     res = workflows.campaign.get_version(id="<id>")
